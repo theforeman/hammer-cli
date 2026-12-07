@@ -85,6 +85,12 @@ describe HammerCLI::Output::Adapter::Table do
         data = HammerCLI::Output::RecordCollection.new([record], { :total => 1, :page => 1, :per_page => 1, :subtotal => 1 })
         _{ adapter.print_collection(fields, data) }.must_output("--------\nNAME    \n--------\nJohn Doe\n--------\n", "")
       end
+
+      it "does not raise and skips pagination info when per_page is zero" do
+        data = HammerCLI::Output::RecordCollection.new([record], { :total => 2, :page => 1, :per_page => 0, :subtotal => 2 })
+        out, _ = capture_io { adapter.print_collection(fields, data) }
+        _(out).wont_match(/Page/)
+      end
     end
 
     context "handle ids" do
