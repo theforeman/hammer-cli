@@ -22,15 +22,16 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ruby
-      - name: Build man page
+          bundler-cache: true
+      - name: Install asciidoc tooling
         run: |
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends \
             asciidoc-base docbook-xml docbook-xsl xsltproc libxml2-utils
-          a2x -d manpage -f manpage -D man/ man/hammer.1.asciidoc
-          gzip -f9 man/hammer.1
       - name: Build gem
-        run: gem build --verbose hammer_cli.gemspec
+        run: |
+          bundle exec rake build
+          mv pkg/hammer_cli-*.gem .
       - name: Check that the gem version matches the tag
         run: test -f "hammer_cli-${GITHUB_REF_NAME}.gem"
       - uses: actions/upload-artifact@v7
