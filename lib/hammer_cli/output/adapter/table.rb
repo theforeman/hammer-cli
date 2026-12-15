@@ -50,7 +50,8 @@ module HammerCLI::Output::Adapter
       leftovers = %i[last single].include?(current_chunk) && @printed < meta.subtotal
       if @context[:verbosity] >= meta.pagination_verbosity &&
          collection.count < meta.subtotal &&
-         leftovers
+         leftovers &&
+         meta.per_page.to_i.positive?
         pages = (meta.subtotal.to_f / meta.per_page).ceil
         puts _("Page %{page} of %{total} (use --page and --per-page for navigation).") % {:page => meta.page, :total => pages}
       end
