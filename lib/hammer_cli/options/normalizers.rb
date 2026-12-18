@@ -134,7 +134,18 @@ module HammerCLI
         def format(val)
           return [] unless val.is_a?(String) && !val.empty?
           begin
-            [JSON.parse(val)].flatten(1)
+            parsed = JSON.parse(val)
+            # A bare JSON scalar (e.g. "6.20") is syntactically valid JSON
+            # but ambiguous as list input: JSON.parse can silently change
+            # both its type and its value (6.20 -> Float 6.2, dropping the
+            # trailing zero). Only trust the parse when it's an actual
+            # array/object (explicit JSON intent) or the scalar round-trips
+            # back to the exact original text (no precision/representation
+            # was lost in the conversion).
+            unless parsed.is_a?(Array) || parsed.is_a?(Hash) || parsed.to_s == val
+              raise JSON::ParserError, 'ambiguous scalar, treat as plain value'
+            end
+            [parsed].flatten(1)
           rescue JSON::ParserError
             HammerCLI::CSVParser.new.parse(val)
           end
