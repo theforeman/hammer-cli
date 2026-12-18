@@ -32,9 +32,9 @@ module HammerCLI
       self.class.inheritable? || false
     end
 
-    def self.method_missing(message, *args, &block)
+    def self.method_missing(message, ...)
       if @delegatee
-        @delegatee.send(message, *args, &block)
+        @delegatee.send(message, ...)
       else
         super
       end
