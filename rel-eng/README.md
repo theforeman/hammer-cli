@@ -1,14 +1,10 @@
 # Release Howto
 
-Our release process is documented using Jupyter notebook (interractive documentation).
+The release process is documented in [RELEASE.md](../RELEASE.md). This notebook is an optional,
+interactive tool for running those same steps: `gem_release.ipynb` mixes markdown explanations
+with executable cells that perform the work. If anything goes unexpected it is easy to stop,
+investigate, fix and re-run the step.
 
-To read the docs view the `gem_release.ipynb` on GitHub. To run the notebook Jupyter is needed. Jupyter is web based interractive python
-environment that can mix executable snippets with markdown.
-
-The markdown parts should inform the releaser about what is going to be done and 
-the executable pieces should do the actual work. If anything goes unexpected it is easy
- to stop, investigate, fix and re-run the step.
- 
 
 ## Install Jupyter
 
