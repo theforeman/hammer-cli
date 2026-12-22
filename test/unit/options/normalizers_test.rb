@@ -78,6 +78,26 @@ describe HammerCLI::Options::Normalizers do
       value = {'name' => 'bla', 'value' => 1}
       _(formatter.format(value.to_json)).must_equal([value])
     end
+
+    it "should not truncate a numeric-looking string that loses precision as JSON" do
+      _(formatter.format("6.20")).must_equal ['6.20']
+    end
+
+    it "should still parse an integer-looking string as a number (lossless)" do
+      _(formatter.format("2")).must_equal [2]
+    end
+
+    it "should still parse a float that round-trips losslessly" do
+      _(formatter.format("1.0")).must_equal [1.0]
+    end
+
+    it "should preserve an explicit JSON array even with a lossy-looking element" do
+      _(formatter.format("[6.20, \"latest\"]")).must_equal [6.2, 'latest']
+    end
+
+    it "should preserve a quoted numeric-looking string inside a JSON array" do
+      _(formatter.format('["6.20", "latest"]')).must_equal ['6.20', 'latest']
+    end
   end
 
   describe 'list_nested' do
